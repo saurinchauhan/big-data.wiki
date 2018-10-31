@@ -148,6 +148,9 @@ For basic configuration I have made changes in 4 xml files in, `~/hadoop/etc/had
 These files have been added in code section, please refer there for details.
 You can directly copy above xml files into your setup. This configuration is enough for starting the cluster.
 
+Before starting format NameNode on master
+`hadoop namenode -format`
+
 ### Start HDFS
 
 Goto `~/hadoop/sbin` in master 
@@ -182,8 +185,8 @@ In my configuration I have setup YARN UI on 8088 port so you can verify the UI w
 `http://master:8088/cluster`
 
 
-
-
+### Stop HDFS and YARN
+To stop HDFS and YARN use `./stop-dfs.sh` and `./stop-yarn.sh` respectively.
 
 
 
