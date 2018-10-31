@@ -146,7 +146,42 @@ For basic configuration I have made changes in 4 xml files in, `~/hadoop/etc/had
 1. mapred-site.xml
 
 These files have been added in code section, please refer there for details.
- 
+You can directly copy above xml files into your setup. This configuration is enough for starting the cluster.
+
+### Start HDFS
+
+Goto `~/hadoop/sbin` in master 
+
+And to start HDFS, run `./start-dfs.sh` script
+
+It will start Name Node on master and Data Node on master,slave and slave1 nodes.
+
+You can verify if nodes have started or not with `jps` command.
+It will display result like below
+```
+15603 NameNode
+30794 Jps
+16045 SecondaryNameNode
+15805 DataNode
+```
+NameNode web UI is available on 50070 port by default.
+
+You can view UI on,
+`http://master:50070`
+
+### Start YARN
+
+Goto `~/hadoop/sbin` in master 
+
+And to start YARN, run `./start-yarn.sh` script
+
+It will start NodeManager in all 3 machines master, slave and slave1.
+You can verify the same with `jps` command.
+
+In my configuration I have setup YARN UI on 8088 port so you can verify the UI with below URL
+`http://master:8088/cluster`
+
+
 
 
 
