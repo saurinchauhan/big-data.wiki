@@ -15,20 +15,64 @@ This wiki explains setup of hadoop multi node cluster, with 1 master node and 2 
 ### Update /etc/hosts file with hostname of above IP
 Add below lines in all 3 machines
 
-`192.168.0.1    master`
-
-`192.168.0.2    slave`
-
-`192.168.0.3    slave1`
+```
+192.168.0.1    master
+192.168.0.2    slave
+192.168.0.3    slave1
+```
 
 ### Create a new user and group
 
 Before hadoop cluster setup create a new user and a new group in all 3 machines
-Let's consider names as below,
 
+Let's consider names as below,
+```
 group    :- hadoop
 username :- hduser
 password :- hduser
+```
+Below are the commands to add above user and group,
+```
+# add a group
+sudo addgroup hadoop
+
+# add new user under 'hadoop' group
+sudo adduser --ingroup hadoop hduser
+
+#  make user as root
+add above user in sudoers
+sudo usermod -aG sudo hduser
+```
+
+### You will require to disable IPv6
+For that edit `/etc/sysctl.conf`, and append below lines to disable ipv6
+
+```
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+```
+
+### After above changes let's setup ssh access for the cluster
+Login to master node with 'hduser'
+Generate an ssh key without password in 'master' node
+```
+# generate ssh key with default name id_rsa
+ssh-keygen -t rsa -P ""
+
+# copy newly generated key in 'authorized_keys'
+cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys
+```
+After generating ssh key in master node, add this public key in all slave node's authorized_keys file
+
+```
+# copy ssh key in slave node
+ssh-copy-id -i $HOME/.ssh/id_rsa.pub hduser@slave
+
+# copy ssh key in slave1 node
+ssh-copy-id -i $HOME/.ssh/id_rsa.pub hduser@slave1
+```
 
 
+ 
 
