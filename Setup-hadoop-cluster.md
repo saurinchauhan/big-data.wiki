@@ -92,13 +92,43 @@ tar -xzvf hadoop-2.8.5.tar.gz
 mv hadoop-2.8.5 hadoop
 
 ```
-Create a new directory for storing data,
+
+### Add hadoop environment variables
+```
+##	Add hadoop environment variables in .bashrc
+echo "### HADOOP Variables ###" >> ~/.bashrc
+echo "export HADOOP_HOME=~/hadoop" >> ~/.bashrc
+echo "export HADOOP_INSTALL=\$HADOOP_HOME" >> ~/.bashrc
+echo "export HADOOP_MAPRED_HOME=\$HADOOP_HOME" >> ~/.bashrc
+echo "export HADOOP_COMMON_HOME=\$HADOOP_HOME" >> ~/.bashrc
+echo "export HADOOP_HDFS_HOME=\$HADOOP_HOME" >> ~/.bashrc
+echo "export YARN_HOME=\$HADOOP_HOME" >> ~/.bashrc
+echo "export HADOOP_COMMON_LIB_NATIVE_DIR=\$HADOOP_HOME/lib/native" >> ~/.bashrc
+echo "export PATH=\$PATH:\$HADOOP_HOME/sbin:\$HADOOP_HOME/bin" >> ~/.bashrc
+```
+
+### Add JAVA_HOME in .bashrc if not added already
+
+```
+##	Add JAVA_HOME in .bashrc
+echo "### JAVA HOME ###" >> ~/.bashrc
+echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle/" >> ~/.bashrc
+echo "export PATH=\$PATH:\$JAVA_HOME/bin" >> ~/.bashrc
+```
+
+After above changes hit below command to load these variables,
+
+```
+source ~/.bashrc
+```
+
+### Create a new directory for storing data,
 
 ```
 cd ~
 mkdir data
 ##
-# below are directories we will use in configuring hdfs Name Node, Secondary Name Node,
+# Below are directories we will use in configuring hdfs Name Node, Secondary Name Node,
 # Data Node and Mapred directories respectively 
 ##
 mkdir -p /data/nn
@@ -108,11 +138,15 @@ mkdir -p /data/mapred/system
 mkdir -p /data/mapred/local
 ```
 
+For basic configuration I have made changes in 4 xml files in, `~/hadoop/etc/hadoop/` directory
 
+1. core-site.xml
+1. hdfs-site.xml
+1. yarn-site.xml
+1. mapred-site.xml
 
-
-
-
+These files have been added in code section, please refer there for details.
+ 
 
 
 
