@@ -145,10 +145,12 @@ For basic configuration I have made changes in 4 xml files in, `~/hadoop/etc/had
 1. yarn-site.xml
 1. mapred-site.xml
 
-These files have been added in code section, please refer there for details.[XML Location](https://github.com/saurinchauhan/big-data/tree/master/setup-hadoop)
+These files have been added in code section, please refer there for details [(xml Location)](https://github.com/saurinchauhan/big-data/tree/master/setup-hadoop)
+
 You can directly copy above xml files into your setup. This configuration is enough for starting the cluster.
 
 Before starting format NameNode on master
+
 `hadoop namenode -format`
 
 ### Start HDFS
