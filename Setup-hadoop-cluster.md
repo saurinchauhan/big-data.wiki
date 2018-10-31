@@ -73,6 +73,29 @@ ssh-copy-id -i $HOME/.ssh/id_rsa.pub hduser@slave
 ssh-copy-id -i $HOME/.ssh/id_rsa.pub hduser@slave1
 ```
 
+**With above changes done your machines are ready with basic configuration for hadoop setup**
 
- 
+***
+
+Let's start setting up hadoop...
+
+Download hadoop binary from its releases page,
+[https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html)
+
+I have used version 2.8.5 for this setup.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
