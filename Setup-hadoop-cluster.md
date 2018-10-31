@@ -97,7 +97,10 @@ Create a new directory for storing data,
 ```
 cd ~
 mkdir data
-# below are directories we will use in configuring hdfs Name Node, Secondary Name Node, Data Node and Mapred directories respectively 
+##
+# below are directories we will use in configuring hdfs Name Node, Secondary Name Node,
+# Data Node and Mapred directories respectively 
+##
 mkdir -p /data/nn
 mkdir -p /data/snn
 mkdir -p /data/dn
