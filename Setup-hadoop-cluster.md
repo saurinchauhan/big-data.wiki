@@ -83,6 +83,27 @@ Download hadoop binary from its releases page,
 [https://hadoop.apache.org/releases.html](https://hadoop.apache.org/releases.html)
 
 I have used version 2.8.5 for this setup.
+After downloading binary file 'hadoop-2.8.5.tar.gz'
+Extract it in hduser home directory,
+
+```
+tar -xzvf hadoop-2.8.5.tar.gz
+# rename hadoop-2.8.5 directory to hadoop
+mv hadoop-2.8.5 hadoop
+
+```
+Create a new directory for storing data,
+
+```
+cd ~
+mkdir data
+# below are directories we will use in configuring hdfs Name Node, Secondary Name Node, Data Node and Mapred directories respectively 
+mkdir -p /data/nn
+mkdir -p /data/snn
+mkdir -p /data/dn
+mkdir -p /data/mapred/system
+mkdir -p /data/mapred/local
+```
 
 
 
