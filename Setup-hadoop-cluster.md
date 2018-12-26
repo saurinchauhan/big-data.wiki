@@ -44,7 +44,7 @@ add above user in sudoers
 sudo usermod -aG sudo hduser
 ```
 
-### You will require to disable IPv6
+### You will have to disable IPv6
 For that edit `/etc/sysctl.conf`, and append below lines to disable ipv6
 
 ```
